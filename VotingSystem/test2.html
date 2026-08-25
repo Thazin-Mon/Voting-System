@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voting Website</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      /* ================= RESET ================= */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f1f3e0; /* new cream background */
+      }
+
+      /* ================= HEADER ================= */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #d2dcb6; /* light green background */
+        /* backdrop-filter: blur(10px); /* Removed blur effect */
+        padding: 10px 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        flex-wrap: wrap;
+        position: relative;
+        border-radius: 10px;
+      }
+
+      .menu-icon {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .menu-icon img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .logo {
+        font-weight: bold;
+        font-size: 20px;
+        color: #778873; /* dark green */
+      }
+
+      /* Nav links */
+      .sub-nav-links {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .sub-nav-links a {
+        text-decoration: none;
+        color: #778873; /* dark green links */
+        padding: 5px 10px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .sub-nav-links a:hover,
+      .sub-nav-links a.active {
+        background: #a1bc98; /* medium green */
+        color: #fff;
+      }
+
+      /* User area */
+      .user-area {
+        background: #a1bc98; /* medium green */
+        padding: 6px 12px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      .user-area .material-symbols-outlined {
+        color: white;
+        font-size: 24px;
+      }
+
+      /* Hide mobile user area on desktop */
+      .mobile-user {
+        display: none;
+      }
+
+      /* Responsive header */
+      @media (max-width: 768px) {
+        .top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        /* Position mobile icon at top-right */
+        .mobile-user {
+          display: flex;
+          position: absolute;
+          top: 10px;
+          right: 20px;
+        }
+
+        .desktop-user {
+          display: none;
+        }
+
+        .top-bar .menu-icon {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .sub-nav-links {
+          order: 2;
+          width: 100%;
+          justify-content: center;
+          border-top: 1px solid #ddd;
+          padding-top: 10px;
+          margin-top: 10px;
+        }
+
+        .sub-nav-links a:not(:last-child)::after {
+          content: "";
+        }
+      }
+
+      /* ================= RANKING SECTION ================= */
+      .ranking-section {
+        background: linear-gradient(
+          to bottom,
+          #f1f3e0,
+          #d2dcb6
+        ); /* new cream to green gradient */
+        padding: 60px 20px;
+      }
+
+      .ranking-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        justify-items: center;
+      }
+
+      /* CARD */
+      .contest-card {
+        background: rgba(241, 243, 224, 0.4); /* cream with opacity */
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        overflow: hidden;
+        color: #778873; /* dark green text */
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #a1bc98; /* medium green border */
+      }
+
+      .contest-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      /* SLIDER */
+      .slider {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .slider img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 100%;
+        opacity: 0;
+        transition: all 0.5s ease-in-out;
+      }
+
+      .slider img.active {
+        left: 0;
+        opacity: 1;
+      }
+
+      /* CARD BODY */
+      .card-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .country {
+        font-size: 14px;
+        opacity: 0.8;
+        color: #778873; /* dark green */
+      }
+
+      .card-body h3 {
+        font-size: 20px;
+        margin: 10px 0 15px;
+        font-weight: bold;
+      }
+
+      /* RANK BADGE */
+      .rank-badge {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        border: 2px solid #778873; /* dark green */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 0 auto;
+        background: rgba(119, 136, 115, 0.1); /* dark green bg */
+        color: #778873; /* dark green text */
+      }
+
+      /* MOBILE: 1 card per row */
+      @media (max-width: 768px) {
+        .ranking-container {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+      }
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      body {
+        padding-top: 80px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="menu-icon">
+        <img src="Images/logo.png" alt="Logo" />
+        <div class="logo">University of Computer Studies(Thaton)</div>
+      </div>
+
+      <nav class="sub-nav-links" id="navLinks">
+        <a href="home page.html" class="active">Homepage</a>
+        <a href="king_selection.html">King Selection</a>
+        <a href="queen_selection.html">Queen Selection</a>
+      </nav>
+
+      <!-- Desktop user icon -->
+      <div class="user-area desktop-user">
+        <span class="material-symbols-outlined">event_available</span>
+      </div>
+
+      <!-- Mobile user icon -->
+      <div class="user-area mobile-user">
+        <span class="material-symbols-outlined">event_available</span>
+      </div>
+    </header>
+
+    <section class="ranking-section">
+      <div class="ranking-container">
+        <!-- Card 1 -->
+        <div class="contest-card second">
+          <div class="slider">
+            <img
+              src="./Images/2.jpg"
+              alt="Indonesia Contestant 1"
+              class="active"
+            />
+            <img src="./Images/4.jpg" alt="Indonesia Contestant 2" />
+            <img src="./Images/3.jpg" alt="Indonesia Contestant 3" />
+          </div>
+          <div class="card-body">
+            <p class="country">Indonesia</p>
+            <h3>Rinanda Aprillya Maharani</h3>
+            <div class="rank-badge">2</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="contest-card first">
+          <div class="slider">
+            <img src="./Images/3.jpg" alt="USA Contestant 1" class="active" />
+            <img src="./Images/3.jpg" alt="USA Contestant 2" />
+            <img src="./Images/3.jpg" alt="USA Contestant 3" />
+          </div>
+          <div class="card-body">
+            <p class="country">USA</p>
+            <h3>Kaylyn Slevin</h3>
+            <div class="rank-badge">1</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="contest-card third">
+          <div class="slider">
+            <img
+              src="./Images/3.jpg"
+              alt="Cambodia Contestant 1"
+              class="active"
+            />
+            <img src="./Images/3.jpg" alt="Cambodia Contestant 2" />
+            <img src="./Images/2.jpg" alt="Cambodia Contestant 3" />
+          </div>
+          <div class="card-body">
+            <p class="country">Cambodia</p>
+            <h3>Det Sreynet</h3>
+            <div class="rank-badge">3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Auto-slider for each card
+      document.querySelectorAll(".slider").forEach((slider) => {
+        const slides = slider.querySelectorAll("img");
+        let index = 0;
+
+        setInterval(() => {
+          slides[index].classList.remove("active");
+          index = (index + 1) % slides.length;
+          slides[index].classList.add("active");
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
